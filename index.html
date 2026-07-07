@@ -1,0 +1,372 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>GPA Calculator - Civil Engineering</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    margin: 40px;
+    color: #222;
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+h1 {
+    text-align: center;
+    color: #1d3557;
+}
+
+.program {
+    text-align: center;
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th {
+    background: #1d3557;
+    color: white;
+}
+
+th, td {
+    border: 1px solid #ccc;
+    padding: 12px;
+    text-align: center;
+}
+
+tr:nth-child(even) {
+    background: #f8f9fa;
+}
+
+button {
+    margin: 15px 10px 10px 0;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background: #457b9d;
+    color: white;
+    font-size: 16px;
+}
+
+button:hover {
+    background: #1d3557;
+}
+
+.result {
+    font-size: 22px;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+.info {
+    position: relative;
+    display: inline-block;
+    cursor: pointer;
+    margin-left: 8px;
+    color: #457b9d;
+    font-weight: bold;
+}
+
+.tooltip {
+    display: none;
+    position: absolute;
+    width: 420px;
+    background: white;
+    color: black;
+    border: 1px solid #aaa;
+    padding: 15px;
+    border-radius: 8px;
+    z-index: 10;
+    left: 20px;
+    top: 25px;
+    font-size: 14px;
+    text-align: left;
+}
+
+.info:hover .tooltip,
+.info:active .tooltip {
+    display: block;
+}
+
+.description {
+    margin-top: 20px;
+    background: #eef5ff;
+    padding: 15px;
+    border-radius: 8px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Student GPA Calculator</h1>
+
+<div class="program">
+    Academic Program: <b>Civil Engineering</b>
+</div>
+
+<h2>
+    GPA Information
+    <span class="info">ⓘ
+        <div class="tooltip">
+            <b>Ilia State University GPA Calculation Information</b>
+            <br><br>
+
+            GPA is calculated using the weighted average of courses.
+            Each course contributes according to its credit value.
+
+            <br><br>
+
+            The GPA calculation formula is:
+
+            <br><br>
+
+            <b>
+            GPA = Σ(course points × credits) ÷ Σ(credits)
+            </b>
+
+            <br><br>
+
+            Course points are converted from grades according to the
+            official Ilia State University grading system.
+
+            <br><br>
+
+            Only completed and passed courses are included in GPA calculation.
+            Failed or unfinished courses do not contribute positive points.
+        </div>
+    </span>
+</h2>
+
+
+<table id="courseTable">
+
+<tr>
+<th>course</th>
+<th>credit</th>
+<th>grade</th>
+<th>passed</th>
+</tr>
+
+</table>
+
+
+<div class="description">
+
+<b>Calculate with Introduction to AI:</b><br>
+This button assumes that the final exam gives 30 additional points.
+The current Introduction to AI score (59) becomes 89 and the GPA
+is recalculated using this assumed result.
+
+</div>
+
+
+<button onclick="calculateGPA(false)">
+Calculate
+</button>
+
+<button onclick="calculateGPA(true)">
+Calculate with Introduction to AI
+</button>
+
+
+<div class="result" id="result"></div>
+
+
+</div>
+
+
+<script>
+
+let courses = [
+
+{
+name:"Introduction to AI",
+credit:6,
+grade:59
+},
+
+{
+name:"Programming",
+credit:6,
+grade:100
+},
+
+{
+name:"Modern Thought",
+credit:6,
+grade:71
+},
+
+{
+name:"Chemistry",
+credit:8,
+grade:94
+},
+
+{
+name:"Systems and Sustainability",
+credit:6,
+grade:71
+},
+
+
+/* Additional Civil Engineering courses */
+
+{
+name:"Calculus I",
+credit:6,
+grade:85
+},
+
+{
+name:"Technical Drawing",
+credit:6,
+grade:99
+},
+
+{
+name:"Mechanics I",
+credit:6,
+grade:37
+},
+
+{
+name:"Construction Materials",
+credit:6,
+grade:100
+},
+
+{
+name:"Engineering Geology",
+credit:6,
+grade:93
+}
+
+];
+
+
+
+function loadTable(){
+
+let table=document.getElementById("courseTable");
+
+
+courses.forEach(course=>{
+
+let row=table.insertRow();
+
+row.insertCell(0).innerHTML=course.name;
+row.insertCell(1).innerHTML=course.credit;
+row.insertCell(2).innerHTML=course.grade;
+
+if(course.grade>=50){
+row.insertCell(3).innerHTML="Yes";
+}
+else{
+row.insertCell(3).innerHTML="No";
+}
+
+});
+
+}
+
+
+
+function convertGrade(score){
+
+if(score>=91)
+return 4.0;
+
+if(score>=81)
+return 3.5;
+
+if(score>=71)
+return 3.0;
+
+if(score>=61)
+return 2.5;
+
+if(score>=51)
+return 2.0;
+
+return 0;
+
+}
+
+
+
+function calculateGPA(aiBonus){
+
+
+let totalPoints=0;
+let totalCredits=0;
+
+
+courses.forEach(course=>{
+
+
+let grade=course.grade;
+
+
+if(aiBonus && course.name==="Introduction to AI"){
+
+grade+=30;
+
+if(grade>100)
+grade=100;
+
+}
+
+
+
+let points=convertGrade(grade);
+
+
+totalPoints += points * course.credit;
+
+totalCredits += course.credit;
+
+
+});
+
+
+let gpa = totalPoints / totalCredits;
+
+
+document.getElementById("result").innerHTML =
+"GPA: " + gpa.toFixed(2);
+
+
+}
+
+
+
+loadTable();
+
+
+</script>
+
+
+</body>
+</html>

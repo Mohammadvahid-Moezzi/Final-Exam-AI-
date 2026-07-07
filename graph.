@@ -1,0 +1,10 @@
+Yoni - Gloom(1), Flint(1)
+Gloom - Nimbo(1), Quest(1)
+Nimbo - Gloom(1), Mira(1), Iris(2)
+Mira - Nova(1), Dray(1)
+Nova - END GOAL
+Dray - Flint(2), Elon(1), Mira(1)
+Elon - Nova(3)
+Iris - Quest(1), Nova(1)
+Quest - Mira(1), Iris(1)
+Flint - Quest(1), Dray(1)
